@@ -4,13 +4,6 @@ from style import headerStyle, kpiStyle
 import plotly.express as px
 
 
-# Cache data
-@st.cache_data
-def load_data(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    return df
-
-df = pd.read_csv('F:\Retail sales analysis and prediction\data\cleaned_sales_data.csv')
 
 
 # Page Configuration
@@ -21,6 +14,14 @@ st.set_page_config(
     initial_sidebar_state = 'expanded'
     
 )
+
+# Cache data
+@st.cache_data
+def load_data(path: str) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    return df
+
+df = pd.read_csv('F:\Retail sales analysis and prediction\data\cleaned_sales_data.csv')
 
 
 # Sidebar
@@ -90,7 +91,7 @@ with tab_overview:
             values='Item_Outlet_Sales',
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='sales_by_item')
 
     with right:
         st.subheader('Sales by Outlet Type')
@@ -112,7 +113,7 @@ with tab_overview:
             },
             color_continuous_scale='Blugrn'
         )
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='sales_by_outlet_type')
     st.divider()
 
     with left:
@@ -135,7 +136,7 @@ with tab_overview:
             yaxis_title='Number of Records'
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='sales_distribution')
         
     with right:
         st.subheader('Average Sales by Outlet Location')
@@ -167,7 +168,7 @@ with tab_overview:
             yaxis_title='Average Sales'
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='avg_sales')
         
 with tab_product:
 
@@ -203,7 +204,7 @@ with tab_product:
             yaxis_title=None
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key ='sales_by_item_type')
 
 
     with right:
@@ -230,7 +231,7 @@ with tab_product:
 
         fig.update_layout(height=600)
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='sales_by_fat_content')
 
 
     st.divider()
@@ -255,7 +256,7 @@ with tab_product:
 
         fig.update_layout(height=450)
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='mrp_vs_sales')
 
 
     # Visibility vs Sales
@@ -277,7 +278,7 @@ with tab_product:
 
         fig.update_layout(height=450)
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key ='vis_vs_sales')
 
 
    
@@ -308,7 +309,7 @@ with tab_outlet:
 
         fig.update_layout(height=450)
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='out_size')
 
 
     with right:
@@ -338,7 +339,7 @@ with tab_outlet:
             xaxis_title=None
         )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key = 'loc_sales')
 
 
     st.divider()
@@ -373,7 +374,7 @@ with tab_outlet:
         #     yaxis_title=None
         # )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key ='ind_outlet')
 
 
     with right:
@@ -408,7 +409,7 @@ with tab_outlet:
         #     yaxis_title='Average Sales'
         # )
 
-        st.plotly_chart(fig, use_container_width=True)
+        st.plotly_chart(fig, use_container_width=True, key='estd_year')
 
 
 with tab_top_bottom:
