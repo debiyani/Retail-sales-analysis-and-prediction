@@ -2,8 +2,7 @@ import streamlit as st
 import pandas as pd
 from style import headerStyle, kpiStyle
 import plotly.express as px
-
-
+from pathlib import Path
 
 
 # Page Configuration
@@ -15,13 +14,19 @@ st.set_page_config(
     
 )
 
-# Cache data
-@st.cache_data
-def load_data(path: str) -> pd.DataFrame:
-    df = pd.read_csv(path)
-    return df
 
-df = pd.read_csv('F:\Retail sales analysis and prediction\data\cleaned_sales_data.csv')
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+DATA_PATH = BASE_DIR / 'data' / 'cleaned_sales_data.csv'
+
+@st.cache_data
+def load_data():
+    return pd.read_csv(DATA_PATH)
+
+df = load_data()
+
+
+
 
 
 # Sidebar
