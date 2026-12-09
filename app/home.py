@@ -52,13 +52,13 @@ def Home():
 
     with kpi1:
         st.markdown(
-            kpiStyle('Total Sales', f'{total_sales:,.2f}'),
+            kpiStyle('Total Sales', f'${total_sales:,.2f}'),
             unsafe_allow_html=True
         )
 
     with kpi2:
         st.markdown(
-            kpiStyle('Average Sales', f'{average_sales:,.2f}'),
+            kpiStyle('Average Sales', f'${average_sales:,.2f}'),
             unsafe_allow_html=True
         )
 
@@ -76,7 +76,7 @@ def Home():
 
     with kpi5:
         st.markdown(
-            kpiStyle('Average Item MRP', f'{average_item_mrp:,.2f}'),
+            kpiStyle('Average Item MRP', f'${average_item_mrp:,.2f}'),
             unsafe_allow_html=True
         )
 
